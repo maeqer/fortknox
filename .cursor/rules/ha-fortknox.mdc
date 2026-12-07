@@ -50,6 +50,8 @@ Repo is for configuring the house HA via Cursor. Prefer live MCP over guessing. 
 - Deurbel: **DS-KV6124-WBE1** @ `192.168.1.194` — NVR ch6 (continue opname) + Frigate `camera.deurbel` direct (RTSP + ISAPI 2-weg); zone `stoep`. Hik-Connect gebonden. Nuki Ultra nog niet in HA (Matter/Thread gepland)
 - **Detectie-pad: Frigate Full Access** (`ccab4aaf_frigate-fa` 0.18) + HA-integratie — Hikvision smart events uit; NVR blijft recorder + RTSP-bron (camera’s 1–5)
 - Streams: main ~4K H.265 (record); sub ~640×480 **H.264** (Frigate detect). OpenVINO **GPU** + VAAPI via Proxmox iGPU PCI passthrough (`0000:00:02.0` → HA VM 100; `/dev/dri/renderD128`). Protection mode Frigate FA staat **uit**.
+- Deurbel in Frigate: `hwaccel_args: []` (CPU-decode) — VAAPI crasht op de DS-KV6124 H.264-sub ("Failed to sync surface"). Niet terugzetten.
+- Intercom buitenshuis: `/fort-knox/deurbel` = ACC go2rtc stream `deurbel_intercom`, modes `webrtc` → `mse` (MSE = alleen beeld, geen mic). go2rtc `webrtc.candidates`: `192.168.1.130:8555` + `stun:8555`; vereist port forward **8555 TCP+UDP** → HA `192.168.1.130` (UCG, en Experia zolang die ervoor zit).
 - Cameras: `camera.voortuin` · `zijgevel_voor` · `zijgevel_achter` · `achtertuin` · `parkeerplaats` · `deurbel`
 - Zones (alerts): Voortuin `terrein` · Zij voor `pad` · Zij achter `erf` · Achtertuin `terras` · Parkeerplaats `parkeren` · Deurbel `stoep`. Detect fps 5. Face + LPR aan (LPR actief op Voortuin + Parkeerplaats).
 - Meldingen: `automation.frigate_persoon_melding` + `automation.frigate_auto_melding` (nacht óf niemand thuis). Legacy `automation.camera_line_crossing_melding` staat uit.
