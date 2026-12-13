@@ -47,7 +47,8 @@ Repo is for configuring the house HA via Cursor. Prefer live MCP over guessing. 
 - NVR: **DS-7608NXI-K2/8P** @ `192.168.1.193` (8-ch AcuSense PoE)
 - Camera (o.a. Voortuin): **DS-2CD2387G2H-LIU** zwart 2.8mm (AcuSense / ColorVu hybrid)
 - Channels: 1 Voortuin · 2 Zijgevel voor · 3 Zijgevel achter · 4 Achtertuin · 5 Parkeerplaats · **6 Deurbel** (`192.168.1.194`, manual)
-- Deurbel: **DS-KV6124-WBE1** @ `192.168.1.194` — NVR ch6 (continue opname) + Frigate `camera.deurbel` direct (RTSP + ISAPI 2-weg); zone `stoep`. Hik-Connect gebonden. Nuki Ultra nog niet in HA (Matter/Thread gepland)
+- Deurbel: **DS-KV6124-WBE1** @ `192.168.1.194` — NVR ch6 (continue opname) + Frigate `camera.deurbel` direct (RTSP + ISAPI 2-weg); zone `stoep`. Hik-Connect gebonden. Nuki Ultra in HA als `lock.voordeur` (MQTT)
+- **Voordeur open (veiligheid):** push “Openen” na Bluetooth-tik alleen als het bevestigende toestel op Wi‑Fi SSID **Fort Knox** zit — geen open via 5G/Nabu Casa. `CENTER_PLATFORM` blijft genegeerd. `lock.voordeur` niet exposed aan Assist/Alexa/Google. Connection Type + SSID-sensors van companion-apps moeten aan staan
 - **Detectie-pad: Frigate Full Access** (`ccab4aaf_frigate-fa` 0.18) + HA-integratie — Hikvision smart events uit; NVR blijft recorder + RTSP-bron (camera’s 1–5)
 - Streams: main ~4K H.265 (record); sub ~640×480 **H.264** (Frigate detect). OpenVINO **GPU** + VAAPI via Proxmox iGPU PCI passthrough (`0000:00:02.0` → HA VM 100; `/dev/dri/renderD128`). Protection mode Frigate FA staat **uit**.
 - Cameras: `camera.voortuin` · `zijgevel_voor` · `zijgevel_achter` · `achtertuin` · `parkeerplaats` · `deurbel`
